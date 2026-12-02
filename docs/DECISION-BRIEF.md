@@ -154,3 +154,11 @@ KNOWN GAPS (must close before submission):
 5. Second screenshot-review loop, accessibility audit, mobile layout (cut).
 6. Demo video, voiceover, write-up, blog, social post, Devpost submission.
 7. Gallery re-check for duplicates (gallery unpublished on 2 Dec).
+
+## 15. Official Devpost page, verified 2026-12-02 (pasted by the user from kiroween-2026 Overview)
+- Deadline: Fri 4 Dec 2026 2:00 PM PT = Sat 5 Dec 04:00 GMT+6. Only projects started on/after 30 Oct 2026 are eligible (ours started 2 Dec).
+- Judging criteria (5, equal listing): Potential Impact; Technological Implementation (how thoroughly and skillfully Kiro is used); Design; Innovation/Idea; Presentation (video shows it working end to end).
+- Required: public GitHub repo with a license visible in About, `/.kiro` at root and not in .gitignore; working app URL; text description; YouTube demo under 3 min, public, no copyrighted music, shown on the device it was built for; write-up on how Kiro was used.
+- Write-up prompts: IDE/CLI/Web/Crew differences, custom agents, agent hooks, spec-driven vs vibe coding, steering, MCP, property-based testing, Kiro powers.
+- Bonuses: Best Student Project: Frankenstein ($1,500 + 1-year Kiro Pro Max; every member needs LinkedIn, student email, year and degree, school, proof on request); Best Demo ($1,000, no extra steps); Blog (post must say it is written for Kiroween 2026; 2,000 credits); Social Blitz (post must begin with #KiroweenHackathon26, share a favourite Kiro thing and how it changed development). Ghost of Kiroween Past needs a Kiroween 2025 registration (unverified for this user). Best Kiro Crew App needs a Crew app (we have none).
+- Honest Kiro coverage today: specs, steering, hooks (1 verified), MCP (config, not yet verified in panel), PBT (fast-check). Not used: custom agents, powers, CLI, Crew. Write-up must say so rather than claim them.
