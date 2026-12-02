@@ -40,3 +40,23 @@ export const timeline: TimelineEvent[] = [
   { id: raw.arrival.id, time: '2024-05-10 16:36 UTC', label: 'Interplanetary shock reaches Earth (merged CMEs)', progress: IMPACT_START },
   { id: raw.flares.largest.id, time: '2024-05-11 01:10 UTC', label: `Largest flare of the episode ${raw.flares.largest.cls} (R3)` },
 ];
+
+
+/** Documented real-world impacts used for a qualitative reality check. Paraphrased; URLs are the sources read on 2026-12-02. */
+export interface RealityRow { node: string; reported: string; sources: { label: string; url: string }[]; verdict: 'consistent' | 'possible-mismatch' | 'not-checked'; note: string }
+export const reality: RealityRow[] = [
+  { node: 'gnss', reported: 'Positioning errors were reported on the ground; a later study put the largest GPS errors at about 230 ft in central US states, lasting up to two days in places.',
+    sources: [{ label: 'Live Science', url: 'https://www.livescience.com/space/the-sun/may-2024-solar-storm-cost-usd500-million-in-damages-to-farmers-new-study-reveals' }],
+    verdict: 'consistent', note: 'The model ranks GNSS as the most exposed node.' },
+  { node: 'agri', reported: 'NOAA forecasters heard from farmers whose GPS-guided tractors were about 10 ft off; John Deere said all brands of GPS equipment were affected. Published loss estimates are wide, from about $70 million to $1.7 billion for corn.',
+    sources: [{ label: 'Fox Weather', url: 'https://www.foxweather.com/earth-space/extreme-solar-storms-disrupted-us-crop-planting' }, { label: 'Griffin poster (K-State)', url: 'https://cpaess.ucar.edu/sites/default/files/poster-2025-sww/Griffin-Terry.pdf' }],
+    verdict: 'consistent', note: 'Agriculture inherits GNSS exposure in the model. The model does not estimate money.' },
+  { node: 'sat', reported: 'Starlink reported degraded service on 11 May.',
+    sources: [{ label: 'Western Producer (Reuters report)', url: 'https://www.producer.com/news/solar-storm-sends-field-navigation-haywire/' }],
+    verdict: 'possible-mismatch', note: 'The model rates satellites as the least exposed infrastructure node and does not separate low-orbit drag from high-orbit effects. This is a known simplification.' },
+  { node: 'grid', reported: 'No source on grid effects was reviewed in this check.', sources: [], verdict: 'not-checked', note: 'Not claimed either way.' },
+  { node: 'hf', reported: 'No source on HF radio effects was reviewed in this check.', sources: [], verdict: 'not-checked', note: 'Not claimed either way.' },
+  { node: 'aviation', reported: 'No source on aviation effects was reviewed in this check.', sources: [], verdict: 'not-checked', note: 'Not claimed either way.' },
+  { node: 'comms', reported: 'No source on emergency communications was reviewed in this check.', sources: [], verdict: 'not-checked', note: 'Not claimed either way.' },
+  { node: 'telecom', reported: 'No source on telecom and timing was reviewed in this check.', sources: [], verdict: 'not-checked', note: 'Not claimed either way.' },
+];

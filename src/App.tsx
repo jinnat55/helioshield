@@ -4,7 +4,7 @@ import { hazardLevels, observed, transitHours } from './data/observed';
 import { buildBriefing } from './briefing/briefing';
 import { IMPACT_START, impactFactor } from './colors';
 import Scene from './scene/Scene';
-import { Header, DomainsPanel, Controls, SplitPanel, TracePanel, LimitsModal, Footer } from './panels/Panels';
+import { Header, DomainsPanel, Controls, SplitPanel, TracePanel, LimitsModal, RealityModal, Footer } from './panels/Panels';
 
 const EVENT_ID = observed.cme.id;
 const LABELS: Record<string, string> = Object.fromEntries([...assumptions.nodes, ...assumptions.mitigations].map((x) => [x.id, x.label]));
@@ -24,6 +24,7 @@ export default function App() {
   const [split, setSplit] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [limits, setLimits] = useState(false);
+  const [realityOpen, setRealityOpen] = useState(false);
   const last = useRef(0);
 
   useEffect(() => { window.location.hash = active.length ? `m=${active.join(',')}` : ''; }, [active]);
@@ -54,7 +55,7 @@ export default function App() {
   return (
     <div className="app">
       <Scene progress={progress} exposure={exposureNow} hazardG={hazardLevels.G / 5} selected={selected} onSelect={setSelected} reducedMotion={reduced} />
-      <Header onLimits={() => setLimits(true)} />
+      <Header onLimits={() => setLimits(true)} onReality={() => setRealityOpen(true)} />
       <DomainsPanel result={protectedRes} impact={impact} selected={selected} onSelect={setSelected} />
       {selected && <TracePanel result={protectedRes} id={selected} onClose={() => setSelected(null)} />}
       {split && <SplitPanel base={baseline} prot={protectedRes} briefing={briefing} active={active}
@@ -64,6 +65,7 @@ export default function App() {
         onScrub={(v) => { setPlaying(false); setProgress(v); }} onSplit={() => setSplit((s) => !s)} splitOpen={split} />
       <Footer scenarioId={protectedRes.scenarioId} version={assumptions.version} />
       {limits && <LimitsModal onClose={() => setLimits(false)} />}
+      {realityOpen && <RealityModal result={baseline} labels={LABELS} onClose={() => setRealityOpen(false)} />}
     </div>
   );
 }

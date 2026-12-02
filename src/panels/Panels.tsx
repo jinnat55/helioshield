@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { assumptions, summarize, type ScenarioResult } from '../../simulation';
-import { hazardLevels, noaaNotes, observed, timeline, transitHours } from '../data/observed';
+import { hazardLevels, noaaNotes, observed, reality, timeline, transitHours } from '../data/observed';
 import type { Briefing } from '../briefing/briefing';
 import { expCss, expTextCss } from '../colors';
 
@@ -9,7 +9,7 @@ const NOTE = 'Simulated impact, not a forecast';
 const Tech = ({ children }: { children: string }) => <span className="tech">{children}</span>;
 const Chip = ({ kind, children }: { kind: 'obs' | 'noaa' | 'assumed'; children: React.ReactNode }) => <span className={`chip ${kind}`}>{children}</span>;
 
-export function Header({ onLimits }: { onLimits: () => void }) {
+export function Header({ onLimits, onReality }: { onLimits: () => void; onReality: () => void }) {
   const best = observed.cme.analyses[0];
   return (
     <header className="card header">
@@ -25,6 +25,7 @@ export function Header({ onLimits }: { onLimits: () => void }) {
       </dl>
       <div className="legend"><Chip kind="obs">observed</Chip><Chip kind="noaa">NOAA-derived</Chip><Chip kind="assumed">assumed</Chip></div>
       <button className="link" onClick={onLimits}>What this model cannot tell you</button>
+      <button className="link" onClick={onReality}>Reality check: what really happened</button>
     </header>
   );
 }
@@ -202,5 +203,30 @@ export function Footer({ scenarioId, version }: { scenarioId: string; version: s
       Event data: NASA CCMC DONKI · Scale descriptions: NOAA Space Weather Prediction Center · Independent experimental simulation, not affiliated with or endorsed by NASA or NOAA ·
       Scenario <code>{scenarioId}</code> · assumptions v{version} · {NOTE}
     </footer>
+  );
+}
+
+
+const VERDICT = { consistent: 'Consistent (qualitative)', 'possible-mismatch': 'Possible mismatch', 'not-checked': 'Not checked' } as const;
+export function RealityModal({ result, labels, onClose }: { result: ScenarioResult; labels: Record<string, string>; onClose: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => { ref.current?.focus(); const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose(); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [onClose]);
+  return (
+    <div className="modal" role="dialog" aria-modal="true" aria-label="Reality check" onClick={onClose}>
+      <div className="card modal-body reality" tabIndex={-1} ref={ref} onClick={(e) => e.stopPropagation()}>
+        <h2>Reality check: model versus what was reported</h2>
+        <p className="note">A qualitative comparison with published reports of the May 2024 storm. The model is not tuned to these reports and does not predict losses. Where no source was reviewed we say so.</p>
+        <ul>
+          {reality.map((r) => (
+            <li key={r.node}>
+              <div className="rc-head"><b>{labels[r.node] ?? r.node}</b><span className={`rc-verdict ${r.verdict}`}>{VERDICT[r.verdict]}</span><span className="rc-num">model exposure {pct(result.nodes[r.node].exposure)}</span></div>
+              <p>{r.reported}</p>
+              <p className="rc-note">{r.note} {r.sources.map((s) => <a key={s.url} href={s.url} target="_blank" rel="noreferrer">{s.label}</a>)}</p>
+            </li>
+          ))}
+        </ul>
+        <button className="btn primary" onClick={onClose}>Close</button>
+      </div>
+    </div>
   );
 }
