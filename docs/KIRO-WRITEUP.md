@@ -17,10 +17,11 @@ The first version of the engine, scene and UI was written in a separate Claude c
 
 ## Agent hooks
 - `test-on-save`: runs the simulation tests when simulation files are saved. Verified firing in Kiro ("Execute hook: Run simulation tests on save"), 13 of 13 tests passed.
-- `no-llm-numbers`: on edits under `src/briefing/**`, asks the agent to confirm that no number in the briefing comes from anywhere except the engine. **[CONFIRM: verified firing yes/no.]**
+- `no-llm-numbers`: on saving files under `src/briefing/` or `src/panels/Briefing*`, asks the agent to confirm that every number in the briefing comes from the structured engine output. **[CONFIRM: verified firing yes/no.]**
+- Format migration: Kiro flagged our two hooks as legacy format and offered a Migrate action. We used it; Kiro wrote the new v1 `.json` files (trigger `PostFileSave`, regex matcher) and left the old `.kiro.hook` files, which we removed so each hook exists once (commit `dc28e19`, committed by the developer in the terminal).
 
 ## MCP
-`.kiro/settings/mcp.json` registers `helioshield-donki`, a read-only MCP server (`mcp-server/index.mjs`) that serves the cached DONKI extract. **[CONFIRM: shown connected in the Kiro MCP panel and one tool call used during review.]**
+`.kiro/settings/mcp.json` registers `helioshield-donki`, a read-only MCP server (`mcp-server/index.mjs`) that serves the cached DONKI extract. The Kiro MCP panel shows it as Connected with 4 tools. **[CONFIRM: one tool call actually made from Kiro chat, e.g. get_event_ids.]**
 
 ## Property-based testing
 fast-check property tests cover the engine: results are deterministic, every value stays within 0 and 1, mitigations never change the hazard, adding a mitigation never raises any exposure or any availability, exposure is monotone in hazard, and the scenario ID ignores order and duplicates of mitigations. 6 of the 13 tests are property-based. **[CONFIRM: any bug a property found.]**
