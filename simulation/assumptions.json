@@ -1,16 +1,16 @@
 {
-  "version": "0.2.0",
+  "version": "0.2.1",
   "note": "ILLUSTRATIVE assumptions authored by HELIOSHIELD. Not validated by NASA or NOAA. All values 0..1.",
   "changelog": [
     {
-      "version": "0.2.0",
+      "version": "0.2.1",
       "date": "2026-12-02",
-      "changes": "Added rationale fields for mitigations, engine parameters, HF vulnerability, and service-node vulnerability to improve transparency and documentation."
+      "changes": "Documentation only, no numeric value changed. Added rationale fields for the engine parameters (suggested by a Kiro-assisted review), the HF vulnerability, the service-node vulnerability and every mitigation."
     },
     {
-      "version": "0.1.0",
-      "date": "2024-05-01",
-      "changes": "Initial assumptions structure with nodes, edges, mitigations, and core engine parameters."
+      "version": "0.2.0",
+      "date": "2026-12-02",
+      "changes": "First published version of these illustrative assumptions in this repository."
     }
   ],
   "levelDivisor": 5,
@@ -20,12 +20,12 @@
   "nodes": [
     { "id": "sat", "label": "Satellites", "domain": "satellites", "hazardWeights": { "S": 0.5, "G": 0.5 }, "vulnerability": 0.7 },
     { "id": "gnss", "label": "GNSS / GPS", "domain": "gnss", "hazardWeights": { "R": 0.4, "G": 0.6 }, "vulnerability": 0.65 },
-    { "id": "hf", "label": "HF radio", "domain": "hf", "hazardWeights": { "R": 0.6, "G": 0.4 }, "vulnerability": 0.8 },
+    { "id": "hf", "label": "HF radio", "domain": "hf", "hazardWeights": { "R": 0.6, "G": 0.4 }, "vulnerability": 0.8, "rationale": "Set highest of the four infrastructure nodes because HF propagation depends directly on the ionosphere, which X-ray flares (R scale) disturb on the day side. Illustrative author judgement, not validated." },
     { "id": "grid", "label": "Power grid", "domain": "grid", "hazardWeights": { "G": 1.0 }, "vulnerability": 0.6 },
-    { "id": "aviation", "label": "Aviation", "domain": "service", "hazardWeights": {}, "vulnerability": 0.0 },
-    { "id": "agri", "label": "Precision agriculture", "domain": "service", "hazardWeights": {}, "vulnerability": 0.0 },
-    { "id": "comms", "label": "Emergency comms", "domain": "service", "hazardWeights": {}, "vulnerability": 0.0 },
-    { "id": "telecom", "label": "Telecom / timing", "domain": "service", "hazardWeights": {}, "vulnerability": 0.0 }
+    { "id": "aviation", "label": "Aviation", "domain": "service", "hazardWeights": {}, "vulnerability": 0.0, "rationale": "Services have no direct space-weather coupling in this model. Their exposure comes only from the infrastructure nodes they depend on (see edges)." },
+    { "id": "agri", "label": "Precision agriculture", "domain": "service", "hazardWeights": {}, "vulnerability": 0.0, "rationale": "Services have no direct space-weather coupling in this model. Their exposure comes only from the infrastructure nodes they depend on (see edges)." },
+    { "id": "comms", "label": "Emergency comms", "domain": "service", "hazardWeights": {}, "vulnerability": 0.0, "rationale": "Services have no direct space-weather coupling in this model. Their exposure comes only from the infrastructure nodes they depend on (see edges)." },
+    { "id": "telecom", "label": "Telecom / timing", "domain": "service", "hazardWeights": {}, "vulnerability": 0.0, "rationale": "Services have no direct space-weather coupling in this model. Their exposure comes only from the infrastructure nodes they depend on (see edges)." }
   ],
   "edges": [
     { "from": "sat", "to": "gnss", "weight": 0.5, "reason": "Navigation signals come from satellites." },
@@ -38,9 +38,9 @@
     { "from": "grid", "to": "comms", "weight": 0.3, "reason": "Emergency centres depend on power." }
   ],
   "mitigations": [
-    { "id": "safe_mode", "label": "Satellite safe-mode", "targets": ["sat"], "effect": 0.45, "availabilityCost": 0.35, "note": "Lowers exposure; payload service is paused." },
-    { "id": "gnss_backup", "label": "GNSS backup (multi-constellation + inertial)", "targets": ["gnss"], "effect": 0.35, "availabilityCost": 0.15, "note": "Less dependence on one signal; limited capacity and drift." },
-    { "id": "grid_gic", "label": "Grid GIC protection", "targets": ["grid"], "effect": 0.4, "availabilityCost": 0.2, "note": "Operational response; reduced margin and higher cost." },
-    { "id": "hf_fallback", "label": "HF fallback (alternate bands / satcom)", "targets": ["hf"], "effect": 0.3, "availabilityCost": 0.25, "note": "Alternate path; limited coverage and capacity." }
+    { "id": "safe_mode", "label": "Satellite safe-mode", "targets": ["sat"], "effect": 0.45, "availabilityCost": 0.35, "note": "Lowers exposure; payload service is paused.", "rationale": "Illustrative: protective operating modes reduce satellite exposure to charging and drag but pause the payload service, hence the high availability cost. Values are author judgement, not operator data." },
+    { "id": "gnss_backup", "label": "GNSS backup (multi-constellation + inertial)", "targets": ["gnss"], "effect": 0.35, "availabilityCost": 0.15, "note": "Less dependence on one signal; limited capacity and drift.", "rationale": "Illustrative: using more than one constellation plus inertial backup lowers dependence on a single signal, with limited capacity and position drift. Values are author judgement, not operator data." },
+    { "id": "grid_gic", "label": "Grid GIC protection", "targets": ["grid"], "effect": 0.4, "availabilityCost": 0.2, "note": "Operational response; reduced margin and higher cost.", "rationale": "Illustrative: operators can change configuration and reduce loading ahead of a storm, which lowers geomagnetically induced current risk but cuts margin and raises cost. Values are author judgement, not operator data." },
+    { "id": "hf_fallback", "label": "HF fallback (alternate bands / satcom)", "targets": ["hf"], "effect": 0.3, "availabilityCost": 0.25, "note": "Alternate path; limited coverage and capacity.", "rationale": "Illustrative: alternate bands or satellite communication give another path, with limited coverage and capacity. Values are author judgement, not operator data." }
   ]
 }
