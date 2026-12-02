@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Briefing numbers must come from the engine",
+      "description": "When briefing code changes, verify every number in the briefing comes from the structured engine output and none is hand-written or invented.",
+      "trigger": "PostFileSave",
+      "matcher": "(src/briefing/.*[^/]*$|src/panels/Briefing[^/]*$)",
+      "action": {
+        "type": "agent",
+        "prompt": "Check the briefing pipeline against .kiro/steering/scientific-integrity.md. Confirm every number in a generated briefing appears in the structured scenario output with a source field, and that the number-check test still passes."
+      },
+      "enabled": true
+    }
+  ]
+}
