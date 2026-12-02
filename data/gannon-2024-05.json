@@ -1,0 +1,60 @@
+{
+  "event": "May 2024 Gannon geomagnetic storm (historical replay)",
+  "source": "NASA CCMC DONKI",
+  "sourceUrls": [
+    "https://ccmc.gsfc.nasa.gov/DONKI-API/get/CME?startDate=2024-05-08&endDate=2024-05-11",
+    "https://ccmc.gsfc.nasa.gov/DONKI-API/get/CMEAnalysis?startDate=2024-05-08&endDate=2024-05-09&mostAccurateOnly=true&catalog=ALL",
+    "https://ccmc.gsfc.nasa.gov/DONKI-API/get/GST?startDate=2024-05-08&endDate=2024-05-14",
+    "https://ccmc.gsfc.nasa.gov/DONKI-API/get/FLR?startDate=2024-05-08&endDate=2024-05-12",
+    "https://ccmc.gsfc.nasa.gov/DONKI-API/get/SEP?startDate=2024-05-08&endDate=2024-05-14"
+  ],
+  "retrievedAt": "2026-12-02",
+  "cacheKind": "verified extract of DONKI records (not the full raw dump). Run scripts/fetch-donki.mjs for the raw files.",
+  "cme": {
+    "id": "2024-05-08T05:36:00-CME-001",
+    "startTime": "2024-05-08T05:36Z",
+    "analyses": [
+      { "kind": "bulk front (LE)", "time21_5": "2024-05-08T09:30Z", "speedKmS": 870, "halfAngleDeg": 43, "lat": -7, "lon": 9 },
+      { "kind": "shock front (SH)", "time21_5": "2024-05-08T09:47Z", "speedKmS": 729, "halfAngleDeg": 45, "lat": -15, "lon": 15 }
+    ],
+    "linkedEvents": [
+      "2024-05-08T04:20:00-FLR-001", "2024-05-08T04:37:00-FLR-001", "2024-05-10T13:35:00-SEP-001",
+      "2024-05-10T14:00:00-IPS-001", "2024-05-10T15:00:00-GST-001", "2024-05-10T16:36:00-IPS-001",
+      "2024-05-10T18:01:00-MPC-001", "2024-05-15T13:55:00-RBE-001"
+    ]
+  },
+  "arrival": { "id": "2024-05-10T16:36:00-IPS-001", "time": "2024-05-10T16:36Z", "note": "Interplanetary shock record linked to the storm; time read from the event ID." },
+  "gst": {
+    "id": "2024-05-10T15:00:00-GST-001",
+    "startTime": "2024-05-10T15:00Z",
+    "maxKp": 9.0,
+    "kp": [
+      { "t": "2024-05-10T18:00Z", "kp": 7.67 }, { "t": "2024-05-10T21:00Z", "kp": 8.67 },
+      { "t": "2024-05-11T00:00Z", "kp": 9.0 }, { "t": "2024-05-11T03:00Z", "kp": 9.0 },
+      { "t": "2024-05-11T06:00Z", "kp": 8.33 }, { "t": "2024-05-11T09:00Z", "kp": 8.67 },
+      { "t": "2024-05-11T12:00Z", "kp": 9.0 }, { "t": "2024-05-11T15:00Z", "kp": 8.67 },
+      { "t": "2024-05-11T18:00Z", "kp": 8.33 }, { "t": "2024-05-11T21:00Z", "kp": 7.33 }
+    ],
+    "linkedCmeIds": [
+      "2024-05-08T05:36:00-CME-001", "2024-05-08T12:24:00-CME-001", "2024-05-08T19:12:00-CME-001",
+      "2024-05-08T22:24:00-CME-001", "2024-05-09T09:24:00-CME-001"
+    ]
+  },
+  "flares": {
+    "recordsInWindow": 76,
+    "xClass": [
+      { "id": "2024-05-08T01:33:00-FLR-001", "cls": "X1.0" }, { "id": "2024-05-08T04:37:00-FLR-001", "cls": "X1.0" },
+      { "id": "2024-05-08T21:08:00-FLR-001", "cls": "X1.0" }, { "id": "2024-05-09T08:45:00-FLR-001", "cls": "X2.2" },
+      { "id": "2024-05-09T17:23:00-FLR-001", "cls": "X1.1" }, { "id": "2024-05-10T06:27:00-FLR-001", "cls": "X3.9" },
+      { "id": "2024-05-11T01:10:00-FLR-001", "cls": "X5.8" }, { "id": "2024-05-11T11:15:00-FLR-001", "cls": "X1.5" },
+      { "id": "2024-05-12T16:11:00-FLR-001", "cls": "X1.0" }
+    ],
+    "largest": { "id": "2024-05-11T01:10:00-FLR-001", "cls": "X5.8", "peakTime": "2024-05-11T01:23Z", "activeRegion": 13664 }
+  },
+  "sep": {
+    "recordsInWindow": 14,
+    "goesOver10MeV": "2024-05-10T13:35:00-SEP-001",
+    "sLevelMin": 1,
+    "sLevelNote": "NOAA reported S1 reached at 13:55 UTC on 10 May 2024. This is a verified lower bound; the peak S level was NOT verified and is not used."
+  }
+}

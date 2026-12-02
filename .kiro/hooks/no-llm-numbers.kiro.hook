@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Briefing numbers must come from the engine",
+  "description": "When briefing code or prompts change, verify the LLM never receives or invents numbers outside the structured engine output.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/briefing/**/*", "src/panels/Briefing*"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Check the briefing pipeline against .kiro/steering/scientific-integrity.md. Confirm every number in a generated briefing appears in the structured scenario output with a source field, and that the number-check test still passes."
+  }
+}

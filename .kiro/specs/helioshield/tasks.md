@@ -1,0 +1,22 @@
+# Tasks (execute one at a time; mark done; run tests after each)
+
+- [x] 1. Scaffold Vite + React + TypeScript + Vitest + fast-check; deploy stub to a public URL (scaffold done; GitHub Pages workflow written, not yet deployed)
+- [x] 2. Define types in `simulation/types.ts` exactly as in design.md
+- [x] 3. Fill `simulation/assumptions.json` nodes, edges, mitigations (seed provided, review values)
+- [x] 4. Implement `graph.ts` (DAG validation, topological order) + tests
+- [x] 5. Implement `engine.ts` + `hash.ts` + unit tests
+- [x] 6. Property tests for all invariants in design.md
+- [x] 7. Load cached DONKI JSON into `ObservedEvent`; map to `HazardLevel` using NOAA scale reference table (uses a verified extract in data/gannon-2024-05.json)
+- [x] 8. Scene v1: Sun, Earth, CME particles, 8 nodes, ugly but working (checkpoint: hour 26; else 2.5D plan B)
+- [x] 9. Mitigation controls + availability costs
+- [x] 10. Decision Split view with unchanged hazard bar
+- [x] 11. Evidence Trace drawer
+- [x] 12. Provenance colouring + Limits panel + permanent "not a forecast" labels
+- [x] 13. Briefing: structured JSON, cached text with citations, template fallback, number-check test (template briefing; optional LLM text not added)
+- [x] 14. URL-hash share link + replay button + scenario ID (hash share link + scenario id; replay button)
+- [x] 15. MCP server `helioshield-donki` (read-only) + `.kiro/settings/mcp.json`
+- [ ] 16. Hooks configured and verified (hook files written; verify they load in the Kiro Hooks panel)
+- [ ] 17. Accessibility pass (keyboard, contrast, reduced motion) (aria labels, keyboard, reduced-motion in place; formal audit pending)
+- [ ] 18. Screenshot review loop x2, fix top 5 problems (one loop done; second loop pending)
+- [ ] 19. Opus review against Brief + judge scorecard
+- [ ] 20. Demo recording, write-up, README, blog, social post

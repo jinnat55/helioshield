@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+.env.local
+.DS_Store
+# NOTE: .kiro/ must NOT be ignored (Kiroween rule)

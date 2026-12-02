@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "helioshield-donki": {
+      "command": "node",
+      "args": ["mcp-server/index.mjs"],
+      "disabled": false,
+      "autoApprove": ["get_event_summary", "get_event_ids", "get_noaa_scale_note", "get_assumptions"]
+    }
+  }
+}

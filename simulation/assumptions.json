@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  "note": "ILLUSTRATIVE assumptions authored by HELIOSHIELD. Not validated by NASA or NOAA. All values 0..1.",
+  "levelDivisor": 5,
+  "availabilityPropagation": 0.5,
+  "nodes": [
+    { "id": "sat", "label": "Satellites", "domain": "satellites", "hazardWeights": { "S": 0.5, "G": 0.5 }, "vulnerability": 0.7 },
+    { "id": "gnss", "label": "GNSS / GPS", "domain": "gnss", "hazardWeights": { "R": 0.4, "G": 0.6 }, "vulnerability": 0.65 },
+    { "id": "hf", "label": "HF radio", "domain": "hf", "hazardWeights": { "R": 0.6, "G": 0.4 }, "vulnerability": 0.8 },
+    { "id": "grid", "label": "Power grid", "domain": "grid", "hazardWeights": { "G": 1.0 }, "vulnerability": 0.6 },
+    { "id": "aviation", "label": "Aviation", "domain": "service", "hazardWeights": {}, "vulnerability": 0.0 },
+    { "id": "agri", "label": "Precision agriculture", "domain": "service", "hazardWeights": {}, "vulnerability": 0.0 },
+    { "id": "comms", "label": "Emergency comms", "domain": "service", "hazardWeights": {}, "vulnerability": 0.0 },
+    { "id": "telecom", "label": "Telecom / timing", "domain": "service", "hazardWeights": {}, "vulnerability": 0.0 }
+  ],
+  "edges": [
+    { "from": "sat", "to": "gnss", "weight": 0.5, "reason": "Navigation signals come from satellites." },
+    { "from": "gnss", "to": "aviation", "weight": 0.6, "reason": "Aircraft navigation and approaches rely on GNSS." },
+    { "from": "gnss", "to": "agri", "weight": 0.8, "reason": "Precision steering relies on GNSS corrections." },
+    { "from": "gnss", "to": "telecom", "weight": 0.4, "reason": "Network timing often uses GNSS clocks." },
+    { "from": "hf", "to": "aviation", "weight": 0.3, "reason": "Oceanic and polar flights use HF as a link." },
+    { "from": "hf", "to": "comms", "weight": 0.7, "reason": "Emergency and remote communication uses HF." },
+    { "from": "grid", "to": "telecom", "weight": 0.5, "reason": "Telecom sites need mains power or backup." },
+    { "from": "grid", "to": "comms", "weight": 0.3, "reason": "Emergency centres depend on power." }
+  ],
+  "mitigations": [
+    { "id": "safe_mode", "label": "Satellite safe-mode", "targets": ["sat"], "effect": 0.45, "availabilityCost": 0.35, "note": "Lowers exposure; payload service is paused." },
+    { "id": "gnss_backup", "label": "GNSS backup (multi-constellation + inertial)", "targets": ["gnss"], "effect": 0.35, "availabilityCost": 0.15, "note": "Less dependence on one signal; limited capacity and drift." },
+    { "id": "grid_gic", "label": "Grid GIC protection", "targets": ["grid"], "effect": 0.4, "availabilityCost": 0.2, "note": "Operational response; reduced margin and higher cost." },
+    { "id": "hf_fallback", "label": "HF fallback (alternate bands / satcom)", "targets": ["hf"], "effect": 0.3, "availabilityCost": 0.25, "note": "Alternate path; limited coverage and capacity." }
+  ]
+}

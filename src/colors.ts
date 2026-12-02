@@ -1,0 +1,18 @@
+const stops: [number, [number, number, number]][] = [
+  [0, [61, 214, 245]], [0.3, [255, 176, 32]], [0.6, [255, 122, 26]], [1, [255, 59, 59]],
+];
+export function expRGB(e: number): [number, number, number] {
+  const x = Math.min(1, Math.max(0, e));
+  for (let i = 1; i < stops.length; i++) {
+    if (x <= stops[i][0]) {
+      const [x0, c0] = stops[i - 1], [x1, c1] = stops[i];
+      const t = (x - x0) / (x1 - x0);
+      return [0, 1, 2].map((k) => c0[k] + (c1[k] - c0[k]) * t) as [number, number, number];
+    }
+  }
+  return stops[stops.length - 1][1];
+}
+export const expCss = (e: number) => { const [r, g, b] = expRGB(e); return `rgb(${r | 0},${g | 0},${b | 0})`; };
+export const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+export const IMPACT_START = 0.62;
+export const impactFactor = (progress: number) => smooth(IMPACT_START, 0.8, progress);

@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Run simulation tests on save",
+  "description": "When an engine or assumptions file is saved, run the simulation tests and report invariant failures.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["simulation/**/*.ts", "simulation/assumptions.json", "tests/**/*.ts"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Run `npm test`. If any property or unit test fails, explain which invariant broke (determinism, bounds, hazard unchanged, mitigation cost, acyclic graph) and fix the engine, not the test, unless the test is wrong."
+  }
+}
