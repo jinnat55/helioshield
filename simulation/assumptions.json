@@ -1,8 +1,22 @@
 {
   "version": "0.2.0",
   "note": "ILLUSTRATIVE assumptions authored by HELIOSHIELD. Not validated by NASA or NOAA. All values 0..1.",
+  "changelog": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-02",
+      "changes": "Added rationale fields for mitigations, engine parameters, HF vulnerability, and service-node vulnerability to improve transparency and documentation."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2024-05-01",
+      "changes": "Initial assumptions structure with nodes, edges, mitigations, and core engine parameters."
+    }
+  ],
   "levelDivisor": 5,
+  "levelDivisorRationale": "Maps NOAA 0-5 scale (G0-G5, R0-R5, S0-S5) to normalized 0-1 hazard input for exposure calculation. Illustrative linear mapping, not validated.",
   "availabilityPropagation": 0.5,
+  "availabilityPropagationRationale": "Illustrative weight for how upstream node unavailability propagates through dependency edges. Value of 0.5 assumes partial buffering. Not validated by operational data.",
   "nodes": [
     { "id": "sat", "label": "Satellites", "domain": "satellites", "hazardWeights": { "S": 0.5, "G": 0.5 }, "vulnerability": 0.7 },
     { "id": "gnss", "label": "GNSS / GPS", "domain": "gnss", "hazardWeights": { "R": 0.4, "G": 0.6 }, "vulnerability": 0.65 },
