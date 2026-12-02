@@ -1,0 +1,1 @@
+#KiroweenHackathon26 My favourite thing about Kiro: [CONFIRM: one real insight, e.g. steering files made it refuse to invent numbers, so my project's "no unsourced numbers" rule held up under review]. I built HELIOSHIELD, a decision lab that replays the May 2024 solar storm and shows what each protection choice costs. https://jinnat55.github.io/helioshield/ @kirodotdev
