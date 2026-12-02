@@ -23,7 +23,7 @@ The first version of the engine, scene and UI was written in a separate Claude c
 `.kiro/settings/mcp.json` registers `helioshield-donki`, a read-only MCP server (`mcp-server/index.mjs`) that serves the cached DONKI extract. **[CONFIRM: shown connected in the Kiro MCP panel and one tool call used during review.]**
 
 ## Property-based testing
-fast-check property tests cover the engine: exposure and availability stay within 0 and 1, mitigations never change the hazard, adding a mitigation never increases exposure of its target, every mitigation reduces availability, and scenario IDs are stable for the same inputs. 6 of the 13 tests are property-based. **[CONFIRM: any bug a property found.]**
+fast-check property tests cover the engine: results are deterministic, every value stays within 0 and 1, mitigations never change the hazard, adding a mitigation never raises any exposure or any availability, exposure is monotone in hazard, and the scenario ID ignores order and duplicates of mitigations. 6 of the 13 tests are property-based. **[CONFIRM: any bug a property found.]**
 
 ## Custom agents and powers
 **[CONFIRM: not used / describe]**

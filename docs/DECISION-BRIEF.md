@@ -143,17 +143,13 @@ Default = A for demo drama, B as fallback for readability.
 ## 13. User tasks now
 1. Confirm Kiro sign-in and version. 2. Create public GitHub repo `helioshield` with MIT license (or push this folder). 3. Run `node scripts/fetch-donki.mjs` on your computer to download the Gannon data (cloud workspace cannot reach NASA), commit `data/`. 4. Open the Devpost draft and pick Frankenstein.
 
-## 14. OPEN ISSUES / STATE (2 Dec 2026, ~13:30 Dhaka)
-Done (code generated in a Claude chat session, tests green): engine + hash + graph + hazard mapping, 13 tests (6 property), cached DONKI extract (verified fields only), Three.js scene, domains panel, mitigations with costs, Decision Split, Evidence Trace, Limits modal, template briefing with number check, URL-hash share link, MCP server (tested handshake), Pages workflow, hooks files.
-Verified data: CME 2024-05-08T05:36:00-CME-001 (870 km/s bulk, 729 km/s shock), GST 2024-05-10T15:00:00-GST-001 max Kp 9.0 (G5), largest flare X5.8 (R3), S1 event under way from 13:35 UTC 10 May per NOAA SWPC and DONKI SEP (13:55 was a secondary source's threshold time and is not used; a secondary source also reports S2 at 17:46 UTC, unconfirmed by NOAA; peak S unverified). Predicted-vs-observed arrival NOT possible: DONKI analysis had no ENLIL arrival.
-KNOWN GAPS (must close before submission):
-1. KIRO USAGE: the code was not produced inside Kiro. Open the repo in Kiro, run tasks 16-19 there (hooks, tests, review), let Kiro make real commits, and write the Kiro-usage write-up truthfully. Do not claim Kiro built what it did not.
-2. Opus review of assumptions.json values (illustrative, unvalidated) and of the model wording.
-3. Public URL: enable GitHub Pages (Settings > Pages > Source: GitHub Actions) and confirm the deploy.
-4. Briefing is deterministic template text, not an LLM. Add a pre-generated LLM briefing only if time allows, and it must pass the number check.
-5. Second screenshot-review loop, accessibility audit, mobile layout (cut).
-6. Demo video, voiceover, write-up, blog, social post, Devpost submission.
-7. Gallery re-check for duplicates (gallery unpublished on 2 Dec).
+## 14. OPEN ISSUES / STATE (2 Dec 2026, ~17:50 Dhaka)
+Done: engine, 13 tests (6 property), DONKI extract, Three.js scene, Decision Split, Evidence Trace, template briefing with number check, MCP server, hooks, Pages deploy (live), bundled fonts, small-screen and phone layout fixes (no overflow at 390 px), label occlusion, real DONKI event timeline with jump, axe-core run with 0 violations plus AA-contrast text colours, README with screenshots, honest Kiro write-up and blog/social drafts (docs/KIRO-WRITEUP.md, docs/submission/).
+Verified data: see section 15 and data/gannon-2024-05.json. S: S1 event from 13:35 UTC per NOAA SWPC; peak unconfirmed (a preprint reports 238 pfu >10 MeV, which would be S2; not used until NOAA GOES data confirms).
+FOUND 2 Dec: CME Scoreboard has predicted-vs-observed arrival for this CME (WSA-ENLIL + Cone predicted 2024-05-10T13:03Z +-7 h; observed shock 16:36Z; other methods spread widely). Earlier claim that this was impossible was wrong. Submission time of the ENLIL entry still to be checked before it is shown as a prediction; observed arrival is of the merged CMEs.
+OPEN (mine): add the prediction-vs-observed panel once the submission time is verified; confirm S peak from NOAA GOES data (user can download); small phone label clipping; second screenshot loop; final verification; Devpost text.
+OPEN (user): Kiro tasks (second hook, MCP panel, spec-mode feature, custom agent or power if real), fill [CONFIRM] items in docs/KIRO-WRITEUP.md, student proof, YouTube upload, Devpost form (Frankenstein, bonuses), gallery check (may be unpublished until after the deadline).
+NOT STARTED on purpose: demo video and voiceover (user asked to wait).
 
 ## 15. Official Devpost page, verified 2026-12-02 (pasted by the user from kiroween-2026 Overview)
 - Deadline: Fri 4 Dec 2026 2:00 PM PT = Sat 5 Dec 04:00 GMT+6. Only projects started on/after 30 Oct 2026 are eligible (ours started 2 Dec).
