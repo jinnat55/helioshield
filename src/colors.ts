@@ -13,6 +13,8 @@ export function expRGB(e: number): [number, number, number] {
   return stops[stops.length - 1][1];
 }
 export const expCss = (e: number) => { const [r, g, b] = expRGB(e); return `rgb(${r | 0},${g | 0},${b | 0})`; };
+/** Darkened variant for text on light panels (meets WCAG AA 4.5:1); bars and the 3D scene keep the brighter expCss. */
+export const expTextCss = (e: number) => { const [r, g, b] = expRGB(e); return `rgb(${(r * 0.55) | 0},${(g * 0.55) | 0},${(b * 0.55) | 0})`; };
 export const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 export const IMPACT_START = 0.62;
 export const impactFactor = (progress: number) => smooth(IMPACT_START, 0.8, progress);

@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { assumptions, summarize, type ScenarioResult } from '../../simulation';
 import { hazardLevels, noaaNotes, observed, timeline, transitHours } from '../data/observed';
 import type { Briefing } from '../briefing/briefing';
-import { expCss } from '../colors';
+import { expCss, expTextCss } from '../colors';
 
 const pct = (x: number) => Math.round(x * 100);
 const NOTE = 'Simulated impact, not a forecast';
@@ -117,7 +117,7 @@ export function SplitPanel({ base, prot, briefing, active, onRecommend, onClose,
       <div className="big"><b>{pct(s.meanExposure)}</b><small>mean exposure</small></div>
       <div className="big2"><b>{pct(s.meanAvailability)}</b><small>mean availability</small></div>
       <ul>{assumptions.nodes.map((n) => (
-        <li key={n.id}><span>{n.label}</span><b style={{ color: expCss(r.nodes[n.id].exposure) }}>{pct(r.nodes[n.id].exposure)}</b><em>{pct(r.nodes[n.id].availability)}</em></li>))}
+        <li key={n.id}><span>{n.label}</span><b style={{ color: expTextCss(r.nodes[n.id].exposure) }}>{pct(r.nodes[n.id].exposure)}</b><em>{pct(r.nodes[n.id].availability)}</em></li>))}
       </ul>
       <code>{r.scenarioId}</code>
     </div>
