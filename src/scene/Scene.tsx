@@ -35,6 +35,20 @@ function glowTexture(): THREE.Texture {
   return new THREE.CanvasTexture(c);
 }
 
+
+function skyTexture(): THREE.Texture {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+  const g = c.getContext('2d')!;
+  const base = g.createRadialGradient(256, 230, 20, 256, 256, 420);
+  base.addColorStop(0, '#2f56d6'); base.addColorStop(0.55, '#1b2f94'); base.addColorStop(1, '#0d1650');
+  g.fillStyle = base; g.fillRect(0, 0, 512, 512);
+  for (const [x, y, r, col] of [[120, 130, 190, 'rgba(236,72,153,0.30)'], [420, 380, 210, 'rgba(34,211,238,0.26)'], [400, 90, 150, 'rgba(167,139,250,0.28)']] as const) {
+    const n = g.createRadialGradient(x, y, 0, x, y, r); n.addColorStop(0, col); n.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = n; g.fillRect(0, 0, 512, 512);
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
 const earthVert = `varying vec3 vN; varying vec3 vP;
 void main(){ vN = normalize(mat3(modelMatrix) * normal); vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`;
 const earthFrag = `varying vec3 vN; varying vec3 vP; uniform vec3 uLight;
@@ -44,19 +58,19 @@ float n(vec3 x){ vec3 i=floor(x); vec3 f=fract(x); f=f*f*(3.0-2.0*f);
              mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z); }
 float fbm(vec3 p){ float a=.5,s=0.; for(int i=0;i<5;i++){ s+=a*n(p); p*=2.03; a*=.5; } return s; }
 void main(){
-  float land = smoothstep(0.52,0.56,fbm(vP*2.6+3.1));
+  float land = smoothstep(0.50,0.54,fbm(vP*2.6+3.1));
   float ice = smoothstep(0.82,0.95,abs(vP.y));
-  vec3 ocean = mix(vec3(0.02,0.07,0.18), vec3(0.04,0.16,0.32), fbm(vP*6.0));
-  vec3 ground = mix(vec3(0.07,0.16,0.12), vec3(0.22,0.20,0.12), fbm(vP*9.0));
+  vec3 ocean = mix(vec3(0.03,0.30,0.72), vec3(0.08,0.52,0.90), fbm(vP*6.0));
+  vec3 ground = mix(vec3(0.10,0.55,0.26), vec3(0.42,0.66,0.28), fbm(vP*9.0));
   vec3 col = mix(ocean, ground, land); col = mix(col, vec3(0.8,0.88,0.95), ice);
   float d = dot(normalize(vN), normalize(uLight));
   float day = smoothstep(-0.1, 0.35, d);
-  vec3 lit = col * (0.12 + 1.15*max(d,0.0));
+  vec3 lit = col * (0.42 + 1.05*max(d,0.0));
   float city = land * step(0.64, fbm(vP*22.0)) * (1.0 - day);
-  vec3 night = col*0.06 + vec3(1.0,0.72,0.35)*city*0.9;
+  vec3 night = col*0.30 + vec3(1.0,0.78,0.4)*city*1.0;
   vec3 c = mix(night, lit, day);
   float rim = pow(1.0 - max(dot(normalize(vN), vec3(0.0,0.0,1.0)), 0.0), 3.0);
-  c += vec3(0.1,0.35,0.7) * rim * (0.25 + 0.5*day);
+  c += vec3(0.25,0.6,1.0) * rim * (0.45 + 0.5*day);
   gl_FragColor = vec4(c, 1.0);
 }`;
 
@@ -80,7 +94,7 @@ export default function Scene(props: SceneProps) {
     renderer.domElement.setAttribute('aria-hidden', 'true');
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x03060f);
+    scene.background = skyTexture();
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 1000);
     const glow = glowTexture();
 
@@ -91,7 +105,7 @@ export default function Scene(props: SceneProps) {
       sp.set([v.x, v.y, v.z], i * 3);
     }
     const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
-    scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0x9fb4d8, size: 0.9, sizeAttenuation: false, transparent: true, opacity: 0.7 })));
+    scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 1.4, sizeAttenuation: false, transparent: true, opacity: 0.9 })));
 
     // sun
     const sun = new THREE.Mesh(new THREE.SphereGeometry(9, 48, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.9, 1.25, 0.5) }));
@@ -101,22 +115,22 @@ export default function Scene(props: SceneProps) {
       sprite.scale.set(s, s, 1); sprite.position.copy(SUN); scene.add(sprite);
     }
     const sunLight = new THREE.PointLight(0xfff0d8, 2.2, 0, 0); sunLight.position.copy(SUN); scene.add(sunLight);
-    scene.add(new THREE.AmbientLight(0x1a2740, 0.6));
+    scene.add(new THREE.AmbientLight(0x5f7fe0, 1.1));
 
     // earth
     const earth = new THREE.Mesh(new THREE.SphereGeometry(R_EARTH, 96, 96),
       new THREE.ShaderMaterial({ vertexShader: earthVert, fragmentShader: earthFrag, uniforms: { uLight: { value: new THREE.Vector3(-1, 0.1, 0.2) } } }));
     scene.add(earth);
     const atmo = new THREE.Mesh(new THREE.SphereGeometry(R_EARTH * 1.045, 64, 64), new THREE.MeshBasicMaterial({
-      color: 0x4aa8ff, transparent: true, opacity: 0.16, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false }));
+      color: 0x6cc4ff, transparent: true, opacity: 0.28, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false }));
     scene.add(atmo);
 
     // orbit rings
     const ring = (r: number, tiltX: number, tiltZ: number, c: number) => {
-      const m = new THREE.Mesh(new THREE.TorusGeometry(r, 0.012, 6, 160), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.35 }));
+      const m = new THREE.Mesh(new THREE.TorusGeometry(r, 0.012, 6, 160), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.55 }));
       m.rotation.set(tiltX, 0, tiltZ); scene.add(m);
     };
-    ring(4.9, 1.1, 0.35, 0x6aa0ff); ring(6.9, 0.7, -0.6, 0x8a7bff);
+    ring(4.9, 1.1, 0.35, 0x9cc4ff); ring(6.9, 0.7, -0.6, 0xc4b5fd);
 
     // aurora rings
     const auroraMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.2, 1.6, 0.8), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });

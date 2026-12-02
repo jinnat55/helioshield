@@ -1,5 +1,5 @@
 const stops: [number, [number, number, number]][] = [
-  [0, [61, 214, 245]], [0.3, [255, 176, 32]], [0.6, [255, 122, 26]], [1, [255, 59, 59]],
+  [0, [5, 150, 105]], [0.3, [217, 119, 6]], [0.6, [234, 88, 12]], [1, [220, 38, 38]],
 ];
 export function expRGB(e: number): [number, number, number] {
   const x = Math.min(1, Math.max(0, e));
