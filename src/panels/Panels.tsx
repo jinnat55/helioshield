@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { assumptions, summarize, type ScenarioResult } from '../../simulation';
-import { hazardLevels, noaaNotes, observed, transitHours } from '../data/observed';
+import { hazardLevels, noaaNotes, observed, timeline, transitHours } from '../data/observed';
 import type { Briefing } from '../briefing/briefing';
 import { expCss } from '../colors';
 
@@ -74,6 +74,22 @@ export function Controls(p: CtrlProps) {
         <span className="phase" aria-live="polite">{p.phase}</span>
         <button className="btn primary" onClick={p.onSplit} aria-expanded={p.splitOpen}>{p.splitOpen ? 'Hide Decision Split' : 'Decision Split'}</button>
       </div>
+      <details className="timeline">
+        <summary>Real event timeline (NASA DONKI)</summary>
+        <ol>
+          {timeline.map((e) => (
+            <li key={e.id}>
+              <span className="tl-time">{e.time}</span>
+              <span className="tl-label">{e.label}</span>
+              <code>{e.id}</code>
+              {e.progress !== undefined
+                ? <button className="btn tl-go" onClick={() => p.onScrub(e.progress as number)}>Jump</button>
+                : <span className="tl-after">after impact</span>}
+            </li>
+          ))}
+        </ol>
+        <p className="tl-note">Replay time maps launch to shock arrival linearly. Events after the shock are listed but not placed on the scrubber.</p>
+      </details>
       <div className="mits" role="group" aria-label="Mitigation decisions">
         {assumptions.mitigations.map((m) => {
           const on = p.active.includes(m.id);
