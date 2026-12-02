@@ -55,6 +55,6 @@
     "recordsInWindow": 14,
     "goesOver10MeV": "2024-05-10T13:35:00-SEP-001",
     "sLevelMin": 1,
-    "sLevelNote": "NOAA reported S1 reached at 13:55 UTC on 10 May 2024. This is a verified lower bound; the peak S level was NOT verified and is not used."
+    "sLevelNote": "NOAA SWPC reported a low-level (S1) radiation event in progress that started at 13:35 UTC on 10 May 2024 (SWPC notices of 10 May, 16:10 and 19:02 UTC); this matches the DONKI SEP record. S1 is therefore a verified lower bound. A secondary source (watchers.news) reports S2 at 17:46 UTC; that was NOT confirmed in a NOAA page, so it is not used and the peak S level is treated as unverified."
   }
 }

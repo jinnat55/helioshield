@@ -145,7 +145,7 @@ Default = A for demo drama, B as fallback for readability.
 
 ## 14. OPEN ISSUES / STATE (2 Dec 2026, ~13:30 Dhaka)
 Done (code generated in a Claude chat session, tests green): engine + hash + graph + hazard mapping, 13 tests (6 property), cached DONKI extract (verified fields only), Three.js scene, domains panel, mitigations with costs, Decision Split, Evidence Trace, Limits modal, template briefing with number check, URL-hash share link, MCP server (tested handshake), Pages workflow, hooks files.
-Verified data: CME 2024-05-08T05:36:00-CME-001 (870 km/s bulk, 729 km/s shock), GST 2024-05-10T15:00:00-GST-001 max Kp 9.0 (G5), largest flare X5.8 (R3), S1 reached 13:55 UTC 10 May (verified lower bound only; peak S not verified). Predicted-vs-observed arrival NOT possible: DONKI analysis had no ENLIL arrival.
+Verified data: CME 2024-05-08T05:36:00-CME-001 (870 km/s bulk, 729 km/s shock), GST 2024-05-10T15:00:00-GST-001 max Kp 9.0 (G5), largest flare X5.8 (R3), S1 event under way from 13:35 UTC 10 May per NOAA SWPC and DONKI SEP (13:55 was a secondary source's threshold time and is not used; a secondary source also reports S2 at 17:46 UTC, unconfirmed by NOAA; peak S unverified). Predicted-vs-observed arrival NOT possible: DONKI analysis had no ENLIL arrival.
 KNOWN GAPS (must close before submission):
 1. KIRO USAGE: the code was not produced inside Kiro. Open the repo in Kiro, run tasks 16-19 there (hooks, tests, review), let Kiro make real commits, and write the Kiro-usage write-up truthfully. Do not claim Kiro built what it did not.
 2. Opus review of assumptions.json values (illustrative, unvalidated) and of the model wording.

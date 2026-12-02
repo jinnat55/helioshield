@@ -21,10 +21,21 @@ const R_EARTH = 3;
 const dir = (x: number, y: number, z: number, r = R_EARTH + 0.12) => new THREE.Vector3(x, y, z).normalize().multiplyScalar(r);
 const NODE_POS: Record<string, THREE.Vector3> = {
   sat: new THREE.Vector3(4.4, 2.2, 1.6), gnss: new THREE.Vector3(-3.2, 5.6, 2.8),
-  hf: dir(-0.9, 0.25, 0.35), grid: dir(0.55, 0.55, 0.62),
-  aviation: dir(-0.35, 0.85, 0.4), agri: dir(-0.45, -0.1, -0.88),
-  comms: dir(0.25, -0.45, 0.85), telecom: dir(0.85, -0.2, -0.45),
+  hf: dir(-0.95, 0.15, 0.3), grid: dir(0.55, 0.5, 0.66),
+  aviation: dir(-0.15, 0.85, 0.5), agri: dir(-0.55, -0.3, 0.78),
+  comms: dir(0.3, -0.5, 0.8), telecom: dir(0.8, -0.05, 0.6),
 };
+
+
+/** True when the straight line from the camera to a point passes through the Earth sphere first. */
+function hiddenByEarth(cam: THREE.Vector3, p: THREE.Vector3): boolean {
+  const d = p.clone().sub(cam); const len = d.length(); d.divideScalar(len);
+  const oc = cam.clone().multiplyScalar(-1); // origin minus camera
+  const tca = oc.dot(d); if (tca < 0) return false;
+  const d2 = oc.lengthSq() - tca * tca; const r2 = (R_EARTH - 0.02) * (R_EARTH - 0.02);
+  if (d2 > r2) return false;
+  const thc = Math.sqrt(r2 - d2); return tca - thc < len - 0.001;
+}
 
 function glowTexture(): THREE.Texture {
   const c = document.createElement('canvas'); c.width = c.height = 128;
@@ -262,7 +273,7 @@ export default function Scene(props: SceneProps) {
       for (const n of assumptions.nodes) {
         const v = NODE_POS[n.id].clone().project(camera);
         const lab = labelEls[n.id]; if (!lab) continue;
-        const vis = v.z < 1 && k > 0.5;
+        const vis = v.z < 1 && k > 0.5 && !hiddenByEarth(camera.position, NODE_POS[n.id]);
         lab.style.opacity = vis ? (p.selected === n.id ? '1' : '0.85') : '0';
         lab.style.transform = `translate(${(v.x * 0.5 + 0.5) * w + 12}px, ${(-v.y * 0.5 + 0.5) * h - 8}px)`;
       }
