@@ -351,7 +351,9 @@ export default function Scene(props: SceneProps) {
         const lab = labelEls[n.id]; if (!lab) continue;
         const vis = v.z < 1 && k > 0.5 && !hiddenByEarth(camera.position, NODE_POS[n.id]);
         lab.style.opacity = vis ? (p.selected === n.id ? '1' : '0.85') : '0';
-        lab.style.transform = `translate(${(v.x * 0.5 + 0.5) * w + 12}px, ${(-v.y * 0.5 + 0.5) * h - 8}px)`;
+        const nx = (v.x * 0.5 + 0.5) * w; const lw = lab.offsetWidth || 90;
+        const lx = nx + 12 + lw > w - 6 ? nx - 12 - lw : nx + 12; // flip to the left side near the right edge
+        lab.style.transform = `translate(${lx}px, ${(-v.y * 0.5 + 0.5) * h - 8}px)`;
       }
     };
     frame();

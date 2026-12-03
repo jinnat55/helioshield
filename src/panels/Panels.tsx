@@ -133,6 +133,7 @@ export function SplitPanel({ base, prot, briefing, active, onRecommend, onClose,
           <button className="btn ghost" onClick={onClose} aria-label="Close Decision Split">Close</button>
         </div>
       </div>
+      <p className="brief top"><strong>Briefing</strong> (generated from the numbers below, no new figures): {briefing.text}</p>
       <div className="cols">
         <Col title="BASELINE — no intervention" r={base} s={sb} tone="base" />
         <Col title={active.length ? `PROTECTED — ${active.map((a) => labels[a]).join(', ')}` : 'PROTECTED — choose decisions below'} r={prot} s={sp} tone="prot" />
@@ -142,7 +143,6 @@ export function SplitPanel({ base, prot, briefing, active, onRecommend, onClose,
         <Chip kind="noaa">G{base.hazardLevels.G}</Chip><Chip kind="noaa">R{base.hazardLevels.R}</Chip><Chip kind="noaa">S{base.hazardLevels.S}+</Chip>
         <span className="bars">{(['G', 'R', 'S'] as const).map((k) => <i key={k} style={{ width: `${(prot.hazardLevels[k] / 5) * 100}%` }} />)}</span>
       </div>
-      <p className="brief"><strong>Briefing</strong> (generated from the numbers above, no new figures): {briefing.text}</p>
     </section>
   );
 }
