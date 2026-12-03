@@ -85,6 +85,60 @@ void main(){
   gl_FragColor = vec4(c, 1.0);
 }`;
 
+const noiseGLSL = `
+float h(vec3 p){ p = fract(p*0.3183099+.1); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+float n(vec3 x){ vec3 i=floor(x); vec3 f=fract(x); f=f*f*(3.0-2.0*f);
+  return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z); }
+float fbm(vec3 p){ float a=.5,s=0.; for(int i=0;i<4;i++){ s+=a*n(p); p*=2.03; a*=.5; } return s; }`;
+
+// Procedural solar surface: granulation, sunspots, limb darkening (decorative texture).
+const sunVert = `varying vec3 vN; varying vec3 vP;
+void main(){ vN = normalize(normalMatrix * normal); vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`;
+const sunFrag = `varying vec3 vN; varying vec3 vP; uniform float uT;
+${noiseGLSL}
+void main(){
+  float g = fbm(vP*6.0 + vec3(uT*0.03)) * 0.7 + fbm(vP*16.0 - vec3(uT*0.05)) * 0.5;
+  float mu = clamp(vN.z, 0.0, 1.0);
+  vec3 c = mix(vec3(1.35,0.4,0.06), vec3(1.95,1.2,0.5), smoothstep(0.30, 0.85, g));
+  float spot = smoothstep(0.64, 0.72, fbm(vP*3.2 + 7.0));
+  c *= (1.0 - 0.55*spot) * (0.40 + 0.80*pow(mu, 0.55));
+  gl_FragColor = vec4(c, 1.0);
+}`;
+
+// Fresnel glow shell used for the CME shock front and the schematic magnetosphere.
+const shellVert = `varying vec3 vN;
+void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`;
+const shellFrag = `varying vec3 vN; uniform vec3 uColor; uniform float uOp;
+void main(){ float f = pow(1.0 - abs(vN.z), 4.5); gl_FragColor = vec4(uColor * (0.5 + 1.6*f), uOp * (0.03 + 0.97*f)); }`;
+const shellMat = (color: THREE.Color) => new THREE.ShaderMaterial({ vertexShader: shellVert, fragmentShader: shellFrag,
+  uniforms: { uColor: { value: color }, uOp: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+
+// Aurora curtains: ribbons around each geomagnetic pole. Latitude is driven by the observed G level (decorative, schematic).
+const auroraVert = `attribute float ang; attribute float v; uniform float uLat; uniform float uSign; uniform float uR; varying float vV; varying float vA;
+void main(){
+  vec3 d = vec3(cos(uLat)*cos(ang), uSign*sin(uLat), cos(uLat)*sin(ang));
+  vec3 pos = d * (uR + v*1.1); vV = v; vA = ang;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(pos,1.0); }`;
+const auroraFrag = `varying float vV; varying float vA; uniform float uT; uniform float uOp;
+${noiseGLSL}
+void main(){
+  float cur = 0.35 + 0.65*n(vec3(vA*9.0, uT*0.6, vV*2.0));
+  float a = pow(1.0 - vV, 1.4) * cur * uOp;
+  vec3 col = mix(vec3(0.1,2.0,0.8), vec3(1.1,0.3,1.6), smoothstep(0.35, 1.0, vV));
+  gl_FragColor = vec4(col, a); }`;
+function auroraGeometry(): THREE.BufferGeometry {
+  const S = 160, ang = new Float32Array((S + 1) * 2), v = new Float32Array((S + 1) * 2), pos = new Float32Array((S + 1) * 6), idx: number[] = [];
+  for (let i = 0; i <= S; i++) {
+    const a = (i / S) * Math.PI * 2;
+    ang[i * 2] = a; ang[i * 2 + 1] = a; v[i * 2] = 0; v[i * 2 + 1] = 1;
+    if (i < S) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('ang', new THREE.BufferAttribute(ang, 1)); g.setAttribute('v', new THREE.BufferAttribute(v, 1));
+  g.setIndex(idx); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 10); return g;
+}
+
 export default function Scene(props: SceneProps) {
   const mount = useRef<HTMLDivElement>(null);
   const labelsRef = useRef<HTMLDivElement>(null);
@@ -119,7 +173,8 @@ export default function Scene(props: SceneProps) {
     scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 1.4, sizeAttenuation: false, transparent: true, opacity: 0.9 })));
 
     // sun
-    const sun = new THREE.Mesh(new THREE.SphereGeometry(9, 48, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.9, 1.25, 0.5) }));
+    const sunMat = new THREE.ShaderMaterial({ vertexShader: sunVert, fragmentShader: sunFrag, uniforms: { uT: { value: 0 } } });
+    const sun = new THREE.Mesh(new THREE.SphereGeometry(9, 64, 64), sunMat);
     sun.position.copy(SUN); scene.add(sun);
     for (const [s, o, c] of [[34, 0.4, 0xffa13a], [62, 0.14, 0xff7a1a]] as const) {
       const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: c, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false }));
@@ -143,12 +198,16 @@ export default function Scene(props: SceneProps) {
     };
     ring(4.9, 1.1, 0.35, 0x9cc4ff); ring(6.9, 0.7, -0.6, 0xc4b5fd);
 
-    // aurora rings
-    const auroraMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.2, 1.6, 0.8), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
-    for (const y of [2.6, -2.6]) {
-      const a = new THREE.Mesh(new THREE.TorusGeometry(1.52, 0.07, 8, 96), auroraMat);
-      a.rotation.x = Math.PI / 2; a.position.y = y; scene.add(a);
-    }
+    // aurora curtains (north + south) and a schematic magnetosphere shell
+    const auroraGeo = auroraGeometry();
+    const auroraMats = [1, -1].map((sign) => {
+      const m = new THREE.ShaderMaterial({ vertexShader: auroraVert, fragmentShader: auroraFrag, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+        uniforms: { uLat: { value: 1.17 }, uSign: { value: sign }, uR: { value: R_EARTH * 1.012 }, uT: { value: 0 }, uOp: { value: 0 } } });
+      const mesh = new THREE.Mesh(auroraGeo, m); mesh.frustumCulled = false; scene.add(mesh); return m;
+    });
+    const magMat = shellMat(new THREE.Color(0.35, 0.8, 1.2));
+    const magneto = new THREE.Mesh(new THREE.SphereGeometry(4.7, 48, 32), magMat);
+    magneto.scale.set(0.82, 1, 1); magneto.position.x = 0.5; scene.add(magneto);
 
     // nodes
     const nodeMeshes: Record<string, THREE.Mesh> = {};
@@ -178,9 +237,15 @@ export default function Scene(props: SceneProps) {
     for (let i = 0; i < N * 4; i++) seeds[i] = Math.random();
     const pos = new Float32Array(N * 3);
     const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    const cme = new THREE.Points(pg, new THREE.PointsMaterial({ color: new THREE.Color(2.2, 1.2, 0.45), size: 0.3, map: glow, transparent: true, opacity: 0.85,
+    const cme = new THREE.Points(pg, new THREE.PointsMaterial({ color: new THREE.Color(2.0, 0.95, 0.3), size: 0.22, map: glow, transparent: true, opacity: 0.85,
       blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true }));
     cme.frustumCulled = false; scene.add(cme);
+    // CME shock front (dome facing Earth) and the eruption flare at launch
+    const frontMat = shellMat(new THREE.Color(1.5, 0.75, 0.25));
+    const front = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), frontMat);
+    front.rotation.z = -Math.PI / 2; scene.add(front);
+    const flare = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: 0xfff1c0, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+    flare.position.set(SUN.x + 9.4, 0, 0); scene.add(flare);
 
     // post
     const composer = new EffectComposer(renderer);
@@ -241,8 +306,19 @@ export default function Scene(props: SceneProps) {
       arr.needsUpdate = true;
       (cme.material as THREE.PointsMaterial).opacity = p.progress <= 0.001 ? 0 : 0.8 - 0.5 * shell;
 
-      // aurora
-      auroraMat.opacity = p.hazardG * smooth(IMPACT_START, 0.85, p.progress) * (0.55 + 0.25 * Math.sin(t * 2));
+      // aurora, shock front, magnetosphere, flare (all schematic; intensity driven by the observed G level)
+      const tt = p.reducedMotion ? 0 : t;
+      const impact = smooth(IMPACT_START, 0.85, p.progress);
+      const lat = (68 - 18 * p.hazardG) * Math.PI / 180;
+      for (const m of auroraMats) { m.uniforms.uT.value = tt; m.uniforms.uLat.value = lat; m.uniforms.uOp.value = Math.min(1, p.hazardG * 1.7) * impact * (p.reducedMotion ? 0.9 : 0.75 + 0.25 * Math.sin(tt * 1.7)); }
+      sunMat.uniforms.uT.value = tt;
+      const fx = sunSurface.x + (0 - sunSurface.x) * head, fr = 1.6 + head * 7.4;
+      front.position.set(fx, Math.sin(Math.PI * head) * 5, 0); front.scale.set(fr, fr * 0.62, fr);
+      frontMat.uniforms.uOp.value = p.progress <= 0.001 ? 0 : 0.85 * (1 - shell);
+      const mg = smooth(IMPACT_START - 0.03, IMPACT_START + 0.07, p.progress);
+      magMat.uniforms.uOp.value = mg * (0.10 + 0.22 * p.hazardG) * (p.reducedMotion ? 1 : 0.9 + 0.1 * Math.sin(tt * 2.2));
+      (flare.material as THREE.SpriteMaterial).opacity = 0.95 * (1 - smooth(0.0, 0.1, p.progress));
+      flare.scale.setScalar(13 + (p.reducedMotion ? 0 : Math.sin(tt * 3) * 1.2));
       // nodes
       for (const n of assumptions.nodes) {
         const target = p.exposure[n.id] ?? 0;
