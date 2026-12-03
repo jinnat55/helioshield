@@ -158,3 +158,19 @@ NOT STARTED on purpose: demo video and voiceover (user asked to wait).
 - Write-up prompts: IDE/CLI/Web/Crew differences, custom agents, agent hooks, spec-driven vs vibe coding, steering, MCP, property-based testing, Kiro powers.
 - Bonuses: Best Student Project: Frankenstein ($1,500 + 1-year Kiro Pro Max; every member needs LinkedIn, student email, year and degree, school, proof on request); Best Demo ($1,000, no extra steps); Blog (post must say it is written for Kiroween 2026; 2,000 credits); Social Blitz (post must begin with #KiroweenHackathon26, share a favourite Kiro thing and how it changed development). Ghost of Kiroween Past needs a Kiroween 2025 registration (unverified for this user). Best Kiro Crew App needs a Crew app (we have none).
 - Honest Kiro coverage today: specs, steering, hooks (1 verified), MCP (config, not yet verified in panel), PBT (fast-check). Not used: custom agents, powers, CLI, Crew. Write-up must say so rather than claim them.
+
+## 16. State as of Thu 3 Dec 2026, 18:45 Dhaka (internal deadline Fri 4 Dec 22:00)
+
+Done since section 14:
+- Reality check panel and event timeline (DONKI IDs, jump buttons).
+- Hooks migrated to Kiro v1 format by the developer in the Kiro IDE; duplicates removed. Matchers now accept Windows path separators (f98f932). Hook firing is not yet verified.
+- Visual upgrade (412ac43): textured Sun, CME shock front, aurora curtains and schematic magnetosphere. Visual only; engine numbers untouched.
+- Layout fixes (c30dd19): briefing shown first in Decision Split, panel clears the controls on short screens, node labels flip at the right edge. axe-core: 0 violations.
+- DONKI API host: the CCMC announced a move to ccmc.gsfc.nasa.gov/DONKI-API/get/ on 30 Sep 2026 (secondary source: a package README). scripts/fetch-donki.mjs already tries that host first and falls back to api.nasa.gov. The live app uses the cached extract, so it is unaffected.
+- Devpost description draft: docs/submission/devpost-description.md.
+
+Still open, developer side (Kiro, tonight): hook firing check, a real MCP call from Kiro chat, a spec-mode feature (Dst -412 nT entry), a steering example. Then fill every [CONFIRM] in docs/KIRO-WRITEUP.md, docs/submission/*.md.
+Still open, developer side (other): student proof and LinkedIn for the Student bonus, YouTube upload, Devpost form, gallery duplicate check (may be unpublished before the deadline), CME Scoreboard entry 3163 "submitted" time (needed for a predicted-vs-observed panel; not added without it).
+Credits: Kiro Free gives 50 credits a month; usage so far about 1.4. Credits are tied to the account, not the project. Do not mix accounts between the two entries.
+Not started on purpose: demo video and voiceover (waiting for the developer's go).
+Known limits unchanged: S level shown as S1+; satellite exposure may be low; replay maps launch to shock linearly; visuals other than aurora latitude and brightness are schematic.
