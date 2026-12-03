@@ -20,7 +20,7 @@ Space-weather tools show the hazard. Decision makers have to choose what to prot
 ![Decision Split](docs/img/decision-split.png)
 
 ## Features
-- 3D Earth scene (Three.js) with CME transit and impact replay, plus a real event timeline you can jump through (each entry carries its DONKI ID).
+- 3D scene (Three.js): textured Sun, CME shock front, Earth with magnetosphere shell and aurora curtains, CME transit and impact replay, plus a real event timeline you can jump through (each entry carries its DONKI ID).
 - Dependency graph of four infrastructure nodes (satellites, GNSS, HF radio, power grid) and four dependent services, with per-node exposure and availability.
 - Decision Split: baseline versus protected, side by side, with a reproducible scenario ID (`HS-` plus a hash of event, assumptions version and chosen mitigations).
 - Evidence Trace: why a node has its number, with the assumption and its rationale.
@@ -57,6 +57,7 @@ npm run build
 - Impact values are illustrative indices from `simulation/assumptions.json` (see `rationale` fields), not NASA or NOAA values. We changed no number without evidence.
 - NOAA reported an S1 radiation event from 13:35 UTC on 10 May 2024. A higher peak level is reported by other sources but was not confirmed from NOAA data, so S1 is shown as a lower bound.
 - The replay maps launch to shock arrival linearly; events after the shock are listed but not placed on the scrubber.
+- The Sun texture, magnetosphere shell and aurora shapes are schematic graphics, not imagery or measurements. Only the aurora's latitude and brightness follow the observed G level.
 - It replays one storm. It does not forecast.
 
 ## Built with Kiro
